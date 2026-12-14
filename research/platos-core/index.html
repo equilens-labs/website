@@ -64,7 +64,7 @@
         </div>
 
         <div class="research-hero-actions">
-          <a class="btn btn-primary" href="/research/platos-core/platos-core-preprint.pdf">Read full paper (PDF, 902 KB)</a>
+          <a class="btn btn-primary" href="/research/platos-core/platos-core-preprint.pdf">Read full paper (PDF, 909 KB)</a>
           <a class="btn btn-secondary" href="https://github.com/equilens-labs/platos-core" target="_blank" rel="noopener noreferrer">Code, manifests &amp; data (GitHub)</a>
           <a class="btn btn-secondary" href="#cite">Cite this work</a>
         </div>
@@ -137,7 +137,7 @@
         <section class="article-step" aria-labelledby="scale-moe">
           <h2 id="scale-moe"><span class="article-step-number">02</span> <span>66× scale jumps, 128 experts, and near-zero hub coordination cost</span></h2>
 
-          <p>Using exact layer-by-layer streaming on a single 24 GiB GPU, we scaled our causal sweep from 0.49B to 32.5B parameters alongside 128-expert sparse routing (Qwen3-30B-A3B, activating 8 experts per token). Rigid transfer holds cleanly across the entire ladder: Llama-8B steers Qwen-32B at 46.2% (91.1% of self-swap), and tiny Qwen-0.5B steers 66× larger Qwen-32B at 32.5% (67.2% of self-swap, versus 1.6% random null).</p>
+          <p>Using exact block-wise streaming on a single 24 GiB GPU, we scaled our causal sweep from 0.49B to 32.5B parameters alongside 128-expert sparse routing (Qwen3-30B-A3B, activating 8 experts per token). Rigid transfer holds cleanly across the entire ladder: Llama-8B steers Qwen-32B at 46.2% (91.1% of self-swap), and tiny Qwen-0.5B steers 66× larger Qwen-32B at 32.5% (67.2% of self-swap, versus 1.6% random null).</p>
 
           <p>Sparse conditional routing does not fracture the core either: dense 7B–8B Transformers steer 128-expert Qwen3-30B-A3B at 41.9%–46.0% (83%–90% of self-swap) with zero benefit from relaxing rigidity to Ridge-Affine. The lone affine lift on jointly recalled fits (+5.8 pp on 30B-MoE → Llama-8B) turned out to reflect late donor depth rather than sparse routing: on full-pool fits, dense late-layer Qwen-14B → Llama-8B showed an even larger +7.6 pp affine lift.</p>
 
@@ -197,7 +197,7 @@
         <section class="article-step" aria-labelledby="depth-rank">
           <h2 id="depth-rank"><span class="article-step-number">05</span> <span>Shared mid-depth closure, passive mKNN traps, and rank across scale</span></h2>
 
-          <p>Mapping transfer across layer grids exposed a sharp methodological warning: passive geometric similarity (mKNN) is an unreliable causal layer selector. On post-embedding grids, cosine mKNN consistently peaks in mid-to-late layers where live causal transfer has already collapsed (for example, peaking at L17→L17 on Mistral→Llama where live causal flips collapse to <strong>1.8%</strong>, compared with <strong>44.8%</strong> at L9→L7).</p>
+          <p>Mapping transfer across layer grids exposed a sharp methodological warning: passive geometric similarity (mKNN) is an unreliable causal layer selector. From block L1 onward, cosine mKNN consistently peaks in mid-to-late layers where live causal transfer has already collapsed (for example, peaking at L17→L17 on Mistral→Llama where live causal flips collapse to <strong>1.8%</strong>, compared with <strong>44.8%</strong> at L9→L7).</p>
 
           <p>Across dense Transformers, GeGLU, and 64-layer pure SSMs alike, recipient susceptibility shuts along a shared mid-depth cliff between <strong>53% and 72% of model depth</strong>. Meanwhile, sweeping effective causal rank <em>k</em><sub>85</sub> all the way to <em>k</em> = 2,048 across 0.49B–32.5B refutes both capacity-driven inflation (doubling parameters from 14B to 32B at fixed width <em>d</em> = 5,120 gives ratios of 0.78–0.97) and proportional width scaling (<em>k</em><sub>85</sub>/<em>d</em> falls from ~15% to 4.5%).</p>
 
@@ -218,7 +218,7 @@
           <ul role="list">
             <li><strong>Attention-sink fragility on BOS-less models:</strong> just 7 massive-activation outliers in Qwen2.5-7B (norm up to 15,808) collapsed unfiltered Procrustes to 2.4%–7.4% until filtered strictly on training splits.</li>
             <li><strong>Uncalibrated random baselines on direct-prompt misses:</strong> scale-matched random rotations recover 8.2%–23.7% on unscreened recipient misses; only Llama→Qwen passed decisively above matched random controls (22.9% vs. 8.2%).</li>
-            <li><strong>Unseen procedural arithmetic fails:</strong> five-fold unseen-digit Python state transfer hit 0/4 pairs (0%–22%) even though all-seen digits hit 90%–100%.</li>
+            <li><strong>Unseen-digit procedural tasks fail:</strong> five-fold unseen-digit Python state transfer hit 0/4 pairs (0%–22%) even though all-seen digits hit 90%–100%.</li>
             <li><strong>Early-mid latent ensembling trails blind output ensembling:</strong> across 3,185 test prompts, blending early-mid Core<sub>256</sub> states (24.65%–24.84%) trailed fair cross-tokeniser sequence-probability ensembling (27.13%), consistent with early-mid Core<sub>256</sub> acting as an entity-indexing key rather than a post-retrieval answer bus.</li>
           </ul>
         </section>
@@ -242,7 +242,7 @@
         <div class="article-offer">
           <p class="note">All alignment code, 85 CPU unit tests, pinned commit hashes for all 19 checkpoints, zero-text entity-disjoint split manifests, and archived evaluation summaries are publicly available under MIT (code) and CC-BY-4.0 (paper and figures). Zero model weights or third-party benchmark texts are redistributed.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="/research/platos-core/platos-core-preprint.pdf">Download full paper (PDF, 902 KB)</a>
+            <a class="btn btn-primary" href="/research/platos-core/platos-core-preprint.pdf">Download full paper (PDF, 909 KB)</a>
             <a class="btn btn-secondary" href="https://github.com/equilens-labs/platos-core" target="_blank" rel="noopener noreferrer">View GitHub repository</a>
             <a class="btn btn-secondary" href="/research/">All Equilens Research</a>
           </div>
