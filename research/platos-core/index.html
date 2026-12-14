@@ -73,7 +73,7 @@
 
     <section class="section alt note-shell" aria-label="Research article">
       <article class="section-block article-prose">
-        <div class="research-stats" aria-label="Study scale at a glance">
+        <div class="research-stats">
           <div class="research-stat">
             <span class="research-stat-value">19</span>
             <span class="research-stat-label">open-weight models across 8 families</span>
@@ -158,12 +158,12 @@
 
           <p>Both RotatE and zero-gradient SVD causally rewrote held-out completions across all three Transformers (71%–77% of the neural-to-neural reference, 0.0%–0.4% collapse) and across pure-SSM Falcon-Mamba-7B (<strong>24.2% RotatE, 22.6% zero-gradient SVD</strong> vs. 3.8% degree- and relation-stratified null). When we deleted all 114,457 triples matching the 17 CounterFact relations (Regime B), flips dropped roughly threefold while remaining cleanly above null, confirming that relational structure alone carries substantial causal leverage.</p>
 
-          <div class="research-transcript" aria-label="Verbatim Falcon-Mamba symbolic rewrite example">
+          <aside class="research-transcript" aria-label="Verbatim Falcon-Mamba symbolic rewrite example">
             <p class="research-transcript-label">Verbatim zero-gradient SVD → pure-SSM Falcon-Mamba-7B rewrite</p>
             <p><strong>Prompt:</strong> <code>"Stan Musial is a professional"</code></p>
             <p><strong>Native Falcon-Mamba:</strong> <code>"baseball player who has played for"</code></p>
             <p><strong>Patched with rotated zero-text SVD vector:</strong> <code>"basketball player who has played for"</code></p>
-          </div>
+          </aside>
 
           <figure class="research-figure">
             <img src="/research/platos-core/assets/fig9_symbolic_kg.png" width="1260" height="1300" alt="Dot plots comparing RotatE and zero-gradient SVD rigid O(256) causal belief flips across four recipients and geometric retrieval R@5 across five architectures, plus the verbatim Stan Musial completion.">
@@ -180,13 +180,13 @@
 
           <p>Using a raw CounterFact-fitted rotation with zero task training, Falcon-Mamba → Llama achieved <strong>15/60 (25.0%) true double-switches</strong> (31.7% with unlabelled mean re-centring), versus <strong>0/60 (0.0%)</strong> across every negative control (layer-0 embeddings, crossed same-answer siblings, and five Haar-random rotations; Holm <em>p</em> = 1.22 × 10<sup>−4</sup>). Reverse Llama → Mamba transfer was weaker (4/59, not significant), and compressing to <em>k</em> = 256 lowered both single-arm and double-switch rates (25.0% → 11.7%).</p>
 
-          <div class="research-transcript" aria-label="Verbatim matched-pair double-switch transcripts">
+          <aside class="research-transcript" aria-label="Verbatim matched-pair double-switch transcripts">
             <p class="research-transcript-label">Verified zero-shot Mamba-7B (L20) → Llama-3.1-8B (L7) double-switches</p>
             <p><strong>Host:</strong> <code>"The film Psycho was released in the year"</code> (native: 1960)<br>
             Donor <em>Jaws</em> → <code>" 1975. The film has"</code> · Donor <em>Jurassic Park</em> → <code>" 1993. The film"</code></p>
             <p><strong>Host:</strong> <code>"The chemical symbol for Fluorine is"</code> (native: F)<br>
             Donor <em>Copper</em> → <code>" Cu. The chemical symbol for"</code> · Donor <em>Gold</em> → <code>" Au. The chemical symbol for"</code></p>
-          </div>
+          </aside>
 
           <figure class="research-figure">
             <img src="/research/platos-core/assets/fig8_slice_d_entity.png" width="1260" height="1150" alt="Directional double-switch results between Falcon-Mamba-7B and Llama-3.1-8B showing 15/60 true double-switches vs 0/60 across all three negative controls, plus breakdown by elements, films, and literary works.">
