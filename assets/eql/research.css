@@ -379,7 +379,8 @@
 .research-cite-box pre {
   margin: 0;
   padding: var(--space-4);
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-sm);
   background: var(--color-white);
