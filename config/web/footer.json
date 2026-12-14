@@ -4,6 +4,7 @@
   },
   "columns": [
     {"title": "Company", "links": [
+      {"label": "Research", "href": "/research/"},
       {"label": "Press", "href": "/press/"},
       {"label": "Procurement", "href": "/procurement/"},
       {"label": "Trust Center", "href": "/trust-center/"},

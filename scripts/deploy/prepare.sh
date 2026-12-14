@@ -30,6 +30,7 @@ SITE_DIRS=(
   "press"
   "pricing"
   "procurement"
+  "research"
   "trust-center"
   "internal/analytics"
 )
