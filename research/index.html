@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <title>Research — Equilens</title>
-  <meta content="Equilens Research investigates mechanistic interpretability, cross-architecture representational geometry, and falsifiable evaluation methods for open-weight AI systems." name="description">
+  <meta content="Independent research from Equilens: preprints, technical write-ups, and reproducible code on machine learning, AI systems, and evaluation." name="description">
   <link href="https://equilens.io/research/" rel="canonical">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://plausible.io; connect-src 'self' https://plausible.io; base-uri 'none'; form-action 'none'">
   <meta content="strict-origin-when-cross-origin" name="referrer">
@@ -28,7 +28,7 @@
   <link rel="preload" href="/brand/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/brand/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/eql/base.css?v=20260921e">
-  <link rel="stylesheet" href="/assets/eql/research.css?v=20261214a">
+  <link rel="stylesheet" href="/assets/eql/research.css?v=20261214b">
   <script defer data-domain="equilens.io" src="https://plausible.io/js/script.tagged-events.outbound-links.file-downloads.js"></script>
 </head>
 <body class="eql research-index">
@@ -52,8 +52,8 @@
     <header class="hero research-hero" aria-label="Equilens Research overview">
       <div class="hero-content">
         <p class="eyebrow">Equilens Research</p>
-        <h1 class="hero-headline">Falsifiable mechanistic research on AI representations</h1>
-        <p class="lead">Independent papers, accessible research posts, and reproducible code bundles exploring how neural networks organise knowledge and where those mechanisms break down. Published separately from our commercial <span class="product-name">FL-BSA</span> product.</p>
+        <h1 class="hero-headline">Independent research on AI systems and methods</h1>
+        <p class="lead">Open preprints, technical write-ups, and reproducible code from Equilens Research. Published independently of our commercial <span class="product-name">FL-BSA</span> software.</p>
       </div>
     </header>
 
@@ -70,7 +70,7 @@
             </div>
             <h2 id="platos-core-title"><a href="/research/platos-core/">Plato's Core: Causal Representational Convergence Across Architectures and Scale</a></h2>
             <p class="research-byline">Jordi Arranz-Garcia (<a href="https://orcid.org/0009-0000-6772-1046" target="_blank" rel="noopener noreferrer">ORCID</a>) · Equilens Research</p>
-            <p>A single closed-form orthogonal rotation transfers factual memories across dense and GeGLU Transformers, a 128-expert Sparse MoE, three attention-free recurrent families (SSM, xLSTM, RWKV-7), a 66-fold jump in scale (0.49B to 32.5B), and even an anonymous, zero-text Wikidata knowledge graph. We also map sharp empirical boundaries in masked diffusion, unseen arithmetic, early-mid latent ensembling, and passive similarity metrics.</p>
+            <p>A single closed-form orthogonal rotation transfers factual memories across dense and GeGLU Transformers, a 128-expert Sparse MoE, three attention-free recurrent families (SSM, xLSTM, RWKV-7), a 66-fold jump in scale (0.49B to 32.5B), and even an anonymous, zero-text Wikidata knowledge graph. We also map sharp empirical boundaries in masked diffusion, unseen-digit procedural tasks, early-mid latent ensembling, and passive similarity metrics.</p>
             <div class="research-actions">
               <a class="btn btn-primary" href="/research/platos-core/">Read research post</a>
               <a class="btn btn-secondary" href="/research/platos-core/platos-core-preprint.pdf">Download PDF (910 KB)</a>
@@ -90,20 +90,24 @@
 
     <section class="section alt" aria-labelledby="standards-heading">
       <div class="section-block">
-        <h2 id="standards-heading">How we publish</h2>
-        <p>Every paper in this section follows the same evidence discipline: pre-declared thresholds, mandatory negative controls, and honest reporting of boundaries alongside positive findings.</p>
+        <h2 id="standards-heading">How our research is performed</h2>
+        <p>Equilens Research operates as a small, independent lab built around falsifiable empirical experiments on local hardware. Every project moves through a structured loop from written protocol to independent audit before anything is published.</p>
         <div class="research-principles">
           <div class="research-principle">
-            <h3>Pre-registered gates &amp; controls</h3>
-            <p>Evaluation criteria, entity-disjoint splits, and scale-matched negative controls (Haar-random orthogonal maps, shuffled donors, and layer-0 baselines) are locked before running held-out evaluations.</p>
+            <h3>Pre-registered protocols &amp; controls</h3>
+            <p>Before running held-out evaluations, we lock written experimental plans, pass/fail thresholds, clean train/validation/test splits, and explicit negative controls. Boundaries, null results, and failure modes are reported alongside positive findings.</p>
           </div>
           <div class="research-principle">
-            <h3>Two-tier reproducibility</h3>
-            <p>Each publication ships with pinned model commit hashes, SHA-256 split manifests, archived JSON summaries, CPU unit tests, and figure scripts. No model weights or third-party benchmark texts are redistributed.</p>
+            <h3>Independent stage audits</h3>
+            <p>Each completed experimental phase is reviewed by a fresh-context auditor checking numerical fidelity against raw logs, control fairness, and claim scope. Blocking issues are fixed and re-verified before dependent experiments or manuscript drafting proceed.</p>
           </div>
           <div class="research-principle">
-            <h3>Clear product boundary</h3>
-            <p>Equilens Research is open basic science. It is independent of <span class="product-name">FL-BSA</span>, our customer-hosted, simulation-only evidence appliance for regulated credit workflows.</p>
+            <h3>Human-directed, AI-native workflow</h3>
+            <p>We work openly in an AI-native research loop: human leadership sets the scientific questions, direction, editorial decisions, and final sign-off, while frontier AI systems contribute substantially across implementation, experiment engineering, cross-model adversarial auditing, figure design, and drafting. Following venue policies, AI systems are not listed as authors; the human lead directs the work and carries public accountability for every published claim.</p>
+          </div>
+          <div class="research-principle">
+            <h3>Open reproducibility &amp; product boundary</h3>
+            <p>Publications ship with reproducible code, pinned checkpoints and dependencies, archived evaluation summaries, and automated verification tests wherever licensing permits. Equilens Research is open basic science, independent of <span class="product-name">FL-BSA</span>, our customer-hosted, simulation-only software for regulated credit workflows.</p>
           </div>
         </div>
       </div>
@@ -135,7 +139,7 @@
     </ul></section>
   </div>
   <div class="container">
-    <small>© 2026 Valfox Ltd, trading as 'Equilens'. All rights reserved. Equilens® is a registered trade mark of Valfox Ltd in the United Kingdom. Last deploy 2026-12-14 (commit fead3c0).</small>
+    <small>© 2026 Valfox Ltd, trading as 'Equilens'. All rights reserved. Equilens® is a registered trade mark of Valfox Ltd in the United Kingdom. Last deploy 2026-12-14 (commit a19da77).</small>
     <small class="footer-boundary">Product boundary: FL-BSA is a customer-hosted, simulation-only evidence appliance. It does not make or override live lending decisions, provide legal advice, or certify regulatory compliance.</small>
   </div>
 </footer>
