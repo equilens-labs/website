@@ -13,6 +13,8 @@
     { "path": "/notes/ccd2-non-discrimination/", "slug": "ccd2-checklist-note" },
     { "path": "/pricing/", "slug": "pricing" },
     { "path": "/procurement/", "slug": "procurement" },
+    { "path": "/research/", "slug": "research-index" },
+    { "path": "/research/platos-core/", "slug": "research-platos-core" },
     { "path": "/press/", "slug": "press" },
     { "path": "/contact/", "slug": "contact" },
     { "path": "/trust-center/", "slug": "trust-center" },
