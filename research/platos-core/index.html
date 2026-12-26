@@ -23,6 +23,11 @@
   <meta content="Plato's Core: Causal Representational Convergence Across Architectures and Scale" name="twitter:title">
   <meta content="Testing causal representational convergence across 19 open-weight models, 7 architectures, a 66-fold jump in scale, and a zero-text Wikidata knowledge graph." name="twitter:description">
   <meta content="https://equilens.io/brand/social/og-1200x630.png" name="twitter:image">
+  <meta name="citation_title" content="Plato's Core: Causal Representational Convergence Across Architectures and Scale">
+  <meta name="citation_author" content="Arranz-Garcia, Jordi">
+  <meta name="citation_publication_date" content="2026/12/26">
+  <meta name="citation_doi" content="10.2139/ssrn.7825258">
+  <meta name="citation_pdf_url" content="https://equilens.io/research/platos-core/platos-core-preprint.pdf">
   <link rel="icon" href="/brand/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/brand/icons/favicon.ico" sizes="any">
   <link rel="preload" href="/brand/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,18 +58,20 @@
     <header class="hero note-hero" aria-label="Plato's Core research post">
       <div class="hero-content">
         <p class="research-breadcrumb"><a href="/research/">← Equilens Research</a></p>
-        <p class="eyebrow">Research Post · Preprint</p>
+        <p class="eyebrow">Research Post · SSRN Preprint</p>
         <h1 class="hero-headline">Plato's Core: Causal Representational Convergence Across Architectures and Scale</h1>
         <p class="lead">Do independently trained AI models build the same internal geometry, or only a surface resemblance? We test causal memory transfer across 19 open-weight models, 7 architectures, a 66-fold jump in scale, and an anonymous zero-text knowledge graph.</p>
 
         <div class="research-post-meta">
           <span><strong>Author:</strong> Jordi Arranz-Garcia (<a href="https://orcid.org/0009-0000-6772-1046" target="_blank" rel="noopener noreferrer">ORCID</a>)</span>
           <span><strong>Date:</strong> December 2026</span>
-          <span><strong>Paper:</strong> 62 pages (with full audit appendices)</span>
+          <span><strong>DOI:</strong> <a href="https://doi.org/10.2139/ssrn.7825258" target="_blank" rel="noopener noreferrer">10.2139/ssrn.7825258</a></span>
+          <span><strong>Paper:</strong> 63 pages (with full audit appendices)</span>
         </div>
 
         <div class="research-hero-actions">
           <a class="btn btn-primary" href="/research/platos-core/platos-core-preprint.pdf">Read full paper (PDF, 910 KB)</a>
+          <a class="btn btn-secondary" href="https://doi.org/10.2139/ssrn.7825258" target="_blank" rel="noopener noreferrer">View on SSRN (DOI)</a>
           <a class="btn btn-secondary" href="https://github.com/equilens-labs/platos-core" target="_blank" rel="noopener noreferrer">Code, manifests &amp; data (GitHub)</a>
           <a class="btn btn-secondary" href="#cite">Cite this work</a>
         </div>
@@ -141,7 +148,7 @@
 
           <p>Sparse conditional routing does not fracture the core either: dense 7B–8B Transformers steer 128-expert Qwen3-30B-A3B at 41.9%–46.0% (83%–90% of self-swap) with zero benefit from relaxing rigidity to Ridge-Affine. The lone affine lift on jointly recalled fits (+5.8 pp on 30B-MoE → Llama-8B) turned out to reflect late donor depth rather than sparse routing: on full-pool fits, dense late-layer Qwen-14B → Llama-8B showed an even larger +7.6 pp affine lift.</p>
 
-          <p>Holding dimensionality (<em>k</em> = 256) and layer sites fixed, routing activations through a single shared coordinate hub imposes virtually zero average coordination penalty over direct pairwise 256-D maps: <strong>35.45% vs. 35.72%</strong> on the original Transformer triad, and <strong>33.13% vs. 33.09%</strong> across the 15 matched-layer scale pairs.</p>
+          <p>Holding dimensionality (<em>k</em> = 256) and layer sites fixed, routing activations through frozen 7B/8B three-Transformer consensus hubs imposes virtually zero average penalty over direct pairwise 256-D maps: <strong>35.45% vs. 35.72%</strong> on the original Transformer triad, and <strong>33.13% vs. 33.09%</strong> across the 15 matched-layer scale pairs (using a separate refitted 7B/8B hub).</p>
 
           <figure class="research-figure">
             <img src="/research/platos-core/assets/fig4_scale_ladder.png" width="1260" height="1120" alt="Cleveland dot plots across dense models from 0.5B to 32B and 128-expert Qwen3-30B-A3B showing rigid transfer tracking self-swap ceilings far above random nulls.">
@@ -156,7 +163,7 @@
 
           <p>We took a 55,432-entity subgraph of Wikidata5M, physically deleted every English string, alias, and description until only bare integer triples <code>(h, r, t)</code> remained, and computed entity embeddings in two ways: RotatE graph embeddings and a completely parameter-free, <strong>zero-gradient spectral embedding</strong> (SPPMI followed by randomised SVD). We then fitted one rigid <em>O</em>(256) rotation per recipient on 13,425 entity-disjoint anchors and tested blind on 500 counterfactual swaps.</p>
 
-          <p>Both RotatE and zero-gradient SVD causally rewrote held-out completions across all three Transformers (71%–77% of the neural-to-neural reference, 0.0%–0.4% collapse) and across pure-SSM Falcon-Mamba-7B (<strong>24.2% RotatE, 22.6% zero-gradient SVD</strong> vs. 3.8% degree- and relation-stratified null). When we deleted all 114,457 triples matching the 17 CounterFact relations (Regime B), flips dropped roughly threefold while remaining cleanly above null, confirming that relational structure alone carries substantial causal leverage.</p>
+          <p>Both RotatE (71%–77% of the neural-to-neural reference, 15.4%–26.0% flips) and zero-gradient SVD (53%–68% of reference, 14.8%–21.2%) causally rewrote held-out completions across all three Transformers (0.0%–0.4% collapse) and, in a post-hoc extension, across pure-SSM Falcon-Mamba-7B (<strong>24.2% RotatE, 22.6% zero-gradient SVD</strong> vs. 3.8% degree- and relation-stratified null). When we deleted all 114,457 triples matching the 33 CounterFact target relations (Regime B, evaluated causally for RotatE), flips dropped roughly threefold (5.0%–10.0%), remaining significantly above the stratified null on Qwen and post-hoc Falcon-Mamba while falling to noise on Llama.</p>
 
           <aside class="research-transcript" aria-label="Verbatim Falcon-Mamba symbolic rewrite example">
             <p class="research-transcript-label">Verbatim zero-gradient SVD → pure-SSM Falcon-Mamba-7B rewrite</p>
@@ -199,7 +206,7 @@
 
           <p>Mapping transfer across layer grids exposed a sharp methodological warning: passive geometric similarity (mKNN) is an unreliable causal layer selector. From block L1 onward, cosine mKNN consistently peaks in mid-to-late layers where live causal transfer has already collapsed (for example, peaking at L17→L17 on Mistral→Llama where live causal flips collapse to <strong>1.8%</strong>, compared with <strong>44.8%</strong> at L9→L7).</p>
 
-          <p>Across dense Transformers, GeGLU, and 64-layer pure SSMs alike, recipient susceptibility shuts along a shared mid-depth cliff between <strong>53% and 72% of model depth</strong>. Meanwhile, sweeping effective causal rank <em>k</em><sub>85</sub> all the way to <em>k</em> = 2,048 across 0.49B–32.5B refutes both capacity-driven inflation (doubling parameters from 14B to 32B at fixed width <em>d</em> = 5,120 gives ratios of 0.78–0.97) and proportional width scaling (<em>k</em><sub>85</sub>/<em>d</em> falls from ~15% to 4.5%).</p>
+          <p>Across dense Transformers, GeGLU, and 64-layer pure SSMs alike, recipient susceptibility shuts along a shared mid-depth cliff between <strong>53% and 72% of model depth</strong>. Meanwhile, sweeping effective causal rank <em>k</em><sub>85</sub> all the way to <em>k</em> = 2,048 across 0.49B–32.5B refutes both capacity-driven inflation (doubling parameters from 14B to 32B at fixed width <em>d</em> = 5,120 gives ratios of 0.78–1.14 across all four ladders, 0.78–0.97 into Llama-8B) and proportional width scaling (<em>k</em><sub>85</sub>/<em>d</em> falls from ~15% to 4.5%).</p>
 
           <figure class="research-figure">
             <img src="/research/platos-core/assets/fig_depth_and_mknn.png" width="1260" height="1290" alt="Three-row figure comparing observational mKNN heatmaps, live causal flip heatmaps highlighting 48% vs 2% collapse, and mid-depth closure curves across Llama-3.1, Gemma-2, and Falcon-Mamba.">
@@ -218,7 +225,7 @@
           <ul role="list">
             <li><strong>Attention-sink fragility on BOS-less models:</strong> just 7 massive-activation outliers in Qwen2.5-7B (norm up to 15,808) collapsed unfiltered Procrustes to 2.4%–7.4% until filtered strictly on training splits.</li>
             <li><strong>Uncalibrated random baselines on direct-prompt misses:</strong> scale-matched random rotations recover 8.2%–23.7% on unscreened recipient misses; only Llama→Qwen passed decisively above matched random controls (22.9% vs. 8.2%).</li>
-            <li><strong>Unseen-digit procedural tasks fail:</strong> five-fold unseen-digit Python state transfer hit 0/4 pairs (0%–22%) even though all-seen digits hit 90%–100%.</li>
+            <li><strong>Unseen-digit procedural tasks hit a boundary:</strong> five-fold unseen-digit Python state transfer passed 0/4 pre-registered pairs (0%–22.1%) even though all-seen digits hit 90%–100%.</li>
             <li><strong>Early-mid latent ensembling trails blind output ensembling:</strong> across 3,185 test prompts, blending early-mid Core<sub>256</sub> states (24.65%–24.84%) trailed fair cross-tokeniser sequence-probability ensembling (27.13%), consistent with early-mid Core<sub>256</sub> acting as an entity-indexing key rather than a post-retrieval answer bus.</li>
           </ul>
         </section>
@@ -229,12 +236,13 @@
             <button type="button" id="copy-bibtex-btn" class="btn btn-secondary btn--small">Copy BibTeX</button>
           </div>
           <pre><code id="bibtex-code">@misc{arranzgarcia2026platoscore,
-  title  = {Plato's Core: Causal Representational Convergence Across Architectures and Scale},
-  author = {Arranz-Garcia, Jordi},
-  year   = {2026},
-  month  = dec,
-  url    = {https://github.com/equilens-labs/platos-core},
-  note   = {Equilens Research preprint}
+  title        = {Plato's Core: Causal Representational Convergence Across Architectures and Scale},
+  author       = {Arranz-Garcia, Jordi},
+  year         = {2026},
+  month        = dec,
+  doi          = {10.2139/ssrn.7825258},
+  url          = {https://doi.org/10.2139/ssrn.7825258},
+  howpublished = {SSRN Preprint 7825258, Equilens Research}
 }</code></pre>
           <p id="copy-bibtex-status" class="research-copy-status" role="status" aria-live="polite"></p>
         </section>
@@ -243,6 +251,7 @@
           <p class="note">All alignment code, 85 CPU unit tests, pinned commit hashes for all 19 checkpoints, zero-text entity-disjoint split manifests, and archived evaluation summaries are publicly available under MIT (code) and CC-BY-4.0 (paper and figures). Zero model weights or third-party benchmark texts are redistributed.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="/research/platos-core/platos-core-preprint.pdf">Download full paper (PDF, 910 KB)</a>
+            <a class="btn btn-secondary" href="https://doi.org/10.2139/ssrn.7825258" target="_blank" rel="noopener noreferrer">View on SSRN (DOI)</a>
             <a class="btn btn-secondary" href="https://github.com/equilens-labs/platos-core" target="_blank" rel="noopener noreferrer">View GitHub repository</a>
             <a class="btn btn-secondary" href="/research/">All Equilens Research</a>
           </div>
