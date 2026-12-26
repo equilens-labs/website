@@ -16,6 +16,9 @@ exclude = [
   # links (legal page, outcomes note) are official regulator pages. Check them by hand when either page changes.
   # Founder approval 2 Nov 2026.
   "^https://ico\\.org\\.uk/",
+  # doi.org redirects to papers.ssrn.com, which answers Cloudflare 403 to automated HTTP clients; verified live via
+  # Crossref API (HTTP 200, indexed 2026-12-26T05:00:25Z) for Plato's Core SSRN Preprint 7825258.
+  "^https://doi\\.org/10\\.2139/ssrn\\.7825258$",
 ]
 exclude_path = ["output/ops", "node_modules", "tests"]
 offline = false
