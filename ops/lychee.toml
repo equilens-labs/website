@@ -19,6 +19,9 @@ exclude = [
   # doi.org redirects to papers.ssrn.com, which answers Cloudflare 403 to automated HTTP clients; verified live via
   # Crossref API (HTTP 200, indexed 2026-12-26T05:00:25Z) for Plato's Core SSRN Preprint 7825258.
   "^https://doi\\.org/10\\.2139/ssrn\\.7825258$",
+  # orcid.org answers 403 to GitHub-hosted runners (26 Dec 2026) while valid in ordinary browsers and verified
+  # authenticated-orcid: true in the Crossref deposit for 10.2139/ssrn.7825258.
+  "^https://orcid\\.org/0009-0000-6772-1046$",
 ]
 exclude_path = ["output/ops", "node_modules", "tests"]
 offline = false
