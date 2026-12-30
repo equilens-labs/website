@@ -1,8 +1,11 @@
 verbose = "info"
-max_concurrency = 8
-timeout = 20
-retry_wait_time = 2
-max_retries = 2
+# Reduced concurrency and raised per-request timeout/retries (30 Dec 2026) so slow official
+# EUR-Lex legal pages (CELEX:32023L2225, 12012P/TXT, 32016R0679) remain actively verified
+# without transient 20s timeout failures blocking audit.yml -> pages.yml deploys.
+max_concurrency = 4
+timeout = 45
+retry_wait_time = 5
+max_retries = 3
 exclude = [
   "mailto:*",
   "^https://equilens\\.io/notes/five-things-before-a-fair-outcomes-test/?$",

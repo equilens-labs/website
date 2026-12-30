@@ -66,24 +66,24 @@
             <div class="research-meta-row">
               <span class="research-badge">SSRN Preprint</span>
               <span class="research-badge research-badge--neutral">December 2026</span>
-              <span class="research-badge research-badge--neutral">19 models · 7 architectures</span>
+              <span class="research-badge research-badge--neutral">19 checkpoints · 7 architectures</span>
             </div>
             <h2 id="platos-core-title"><a href="/research/platos-core/">Plato's Core: Causal Representational Convergence Across Architectures and Scale</a></h2>
             <p class="research-byline">Jordi Arranz-Garcia (<a href="https://orcid.org/0009-0000-6772-1046" target="_blank" rel="noopener noreferrer">ORCID</a>) · Equilens Research</p>
-            <p>A single closed-form orthogonal rotation transfers factual memories across dense and GeGLU Transformers, a 128-expert Sparse MoE, three attention-free recurrent families (SSM, xLSTM, RWKV-7), a 66-fold jump in scale (0.49B to 32.5B), and even an anonymous, zero-text Wikidata knowledge graph. We also map sharp empirical boundaries in masked diffusion, unseen-digit procedural tasks, early-mid latent ensembling, and passive similarity metrics.</p>
+            <p>With recipient weights held fixed, closed-form orthogonal rotations alter held-out factual completions across dense and GeGLU Transformers, a 128-expert Sparse MoE, three attention-free recurrent families (SSM, xLSTM, RWKV-7), a 66-fold jump in scale (0.49B to 32.5B), and an anonymous, zero-text Wikidata knowledge graph (via per-recipient rotations). We also map sharp empirical boundaries in masked diffusion, unseen-digit procedural tasks, early-mid latent ensembling, and passive similarity metrics.</p>
             <div class="research-actions">
               <a class="btn btn-primary" href="/research/platos-core/">Read research post</a>
               <a class="btn btn-secondary" href="https://doi.org/10.2139/ssrn.7825258" target="_blank" rel="noopener noreferrer">SSRN preprint (DOI)</a>
-              <a class="btn btn-secondary" href="/research/platos-core/platos-core-preprint.pdf">Download PDF (910 KB)</a>
+              <a class="btn btn-secondary" href="/research/platos-core/platos-core-preprint.pdf">Download PDF (921 KB)</a>
               <a class="btn btn-secondary" href="https://github.com/equilens-labs/platos-core" target="_blank" rel="noopener noreferrer">Code &amp; manifests (GitHub)</a>
             </div>
           </div>
 
           <figure class="research-featured-figure">
             <a href="/research/platos-core/">
-              <img src="/research/platos-core/assets/fig0_mechanism.png" width="1260" height="730" alt="Closed-form causal factual interchange schematic: incompatible neural sequence models and a zero-text symbolic graph rotate via SVD into a shared 256-D Core hub and decode into a recipient model below its mid-depth closure window.">
+              <img src="/research/platos-core/assets/fig0_mechanism.png" width="1260" height="730" alt="Closed-form causal factual interchange schematic: incompatible neural sequence models rotate via SVD through a shared 256-D Core hub into a recipient below its mid-depth closure window, while a zero-text symbolic graph maps directly via per-recipient O(256) rotations bypassing the neural hub.">
             </a>
-            <figcaption>Closed-form rigid alignment maps activations from attention-free models or an anonymous Wikidata graph into a recipient's open causal window without gradient training.</figcaption>
+            <figcaption>Closed-form rigid alignment maps activations from neural sequence models through a shared 256-D hub, and maps an anonymous Wikidata graph directly via per-recipient rotations, into a recipient's open causal window without gradient training.</figcaption>
           </figure>
         </article>
       </div>
@@ -92,15 +92,15 @@
     <section class="section alt" aria-labelledby="standards-heading">
       <div class="section-block">
         <h2 id="standards-heading">How our research is performed</h2>
-        <p>Equilens Research operates as a small, independent lab built around falsifiable empirical experiments on local hardware. Every project moves through a structured loop from written protocol to independent audit before anything is published.</p>
+        <p>Equilens Research operates as a small, independent lab built around falsifiable empirical experiments on local hardware. Every project moves through a structured loop from written protocol to fresh-context internal verification before anything is published.</p>
         <div class="research-principles">
           <div class="research-principle">
-            <h3>Pre-registered protocols &amp; controls</h3>
+            <h3>Predeclared protocols &amp; controls</h3>
             <p>Before running held-out evaluations, we lock written experimental plans, pass/fail thresholds, clean train/validation/test splits, and explicit negative controls. Boundaries, null results, and failure modes are reported alongside positive findings.</p>
           </div>
           <div class="research-principle">
-            <h3>Independent stage audits</h3>
-            <p>Each completed experimental phase is reviewed by a fresh-context auditor checking numerical fidelity against raw logs, control fairness, and claim scope. Blocking issues are fixed and re-verified before dependent experiments or manuscript drafting proceed.</p>
+            <h3>Fresh-context stage verification</h3>
+            <p>Each completed experimental phase undergoes a fresh-context, AI-assisted read-only internal audit checking numerical fidelity against raw logs, control fairness, and claim scope. Blocking issues are fixed and re-verified before dependent experiments or manuscript drafting proceed.</p>
           </div>
           <div class="research-principle">
             <h3>Human-directed, AI-native workflow</h3>

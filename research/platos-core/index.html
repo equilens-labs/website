@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <title>Plato's Core: Causal Representational Convergence Across Architectures and Scale — Equilens Research</title>
-  <meta content="Across 19 models, 7 architectures, a 66-fold jump in scale, and a zero-text Wikidata graph, a closed-form orthogonal rotation causally swaps factual memories without gradient training." name="description">
+  <meta content="Across 19 open-weight checkpoints, 7 architectures, a 66-fold jump in scale, and a zero-text Wikidata graph, closed-form orthogonal rotations causally alter factual completions without gradient training." name="description">
   <link href="https://equilens.io/research/platos-core/" rel="canonical">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://plausible.io; connect-src 'self' https://plausible.io; base-uri 'none'; form-action 'none'">
   <meta content="strict-origin-when-cross-origin" name="referrer">
@@ -14,14 +14,14 @@
   <meta content="article" property="og:type">
   <meta content="https://equilens.io/research/platos-core/" property="og:url">
   <meta content="Plato's Core: Causal Representational Convergence Across Architectures and Scale" property="og:title">
-  <meta content="Testing causal representational convergence across 19 open-weight models, 7 architectures, a 66-fold jump in scale, and a zero-text Wikidata knowledge graph." property="og:description">
+  <meta content="Testing causal representational convergence across 19 open-weight checkpoints, 7 architectures, a 66-fold jump in scale, and a zero-text Wikidata knowledge graph." property="og:description">
   <meta content="https://equilens.io/brand/social/og-1200x630.png" property="og:image">
   <meta content="1200" property="og:image:width">
   <meta content="630" property="og:image:height">
   <meta content="summary_large_image" name="twitter:card">
   <meta content="https://equilens.io/research/platos-core/" name="twitter:url">
   <meta content="Plato's Core: Causal Representational Convergence Across Architectures and Scale" name="twitter:title">
-  <meta content="Testing causal representational convergence across 19 open-weight models, 7 architectures, a 66-fold jump in scale, and a zero-text Wikidata knowledge graph." name="twitter:description">
+  <meta content="Testing causal representational convergence across 19 open-weight checkpoints, 7 architectures, a 66-fold jump in scale, and a zero-text Wikidata knowledge graph." name="twitter:description">
   <meta content="https://equilens.io/brand/social/og-1200x630.png" name="twitter:image">
   <meta name="citation_title" content="Plato's Core: Causal Representational Convergence Across Architectures and Scale">
   <meta name="citation_author" content="Arranz-Garcia, Jordi">
@@ -60,17 +60,17 @@
         <p class="research-breadcrumb"><a href="/research/">← Equilens Research</a></p>
         <p class="eyebrow">Research Post · SSRN Preprint</p>
         <h1 class="hero-headline">Plato's Core: Causal Representational Convergence Across Architectures and Scale</h1>
-        <p class="lead">Do independently trained AI models build the same internal geometry, or only a surface resemblance? We test causal memory transfer across 19 open-weight models, 7 architectures, a 66-fold jump in scale, and an anonymous zero-text knowledge graph.</p>
+        <p class="lead">Do independently trained AI models build the same internal geometry, or only a surface resemblance? Holding recipient weights fixed, we test causal completion transfer across 19 open-weight checkpoints (17 in live factual swaps; 2 instruction-tuned in behavioural probes and steering), 7 architectures, a 66-fold jump in scale, and an anonymous zero-text knowledge graph.</p>
 
         <div class="research-post-meta">
           <span><strong>Author:</strong> Jordi Arranz-Garcia (<a href="https://orcid.org/0009-0000-6772-1046" target="_blank" rel="noopener noreferrer">ORCID</a>)</span>
           <span><strong>Date:</strong> December 2026</span>
           <span><strong>DOI:</strong> <a href="https://doi.org/10.2139/ssrn.7825258" target="_blank" rel="noopener noreferrer">10.2139/ssrn.7825258</a></span>
-          <span><strong>Paper:</strong> 63 pages (with full audit appendices)</span>
+          <span><strong>Paper:</strong> 64 pages (with full audit appendices)</span>
         </div>
 
         <div class="research-hero-actions">
-          <a class="btn btn-primary" href="/research/platos-core/platos-core-preprint.pdf">Read full paper (PDF, 910 KB)</a>
+          <a class="btn btn-primary" href="/research/platos-core/platos-core-preprint.pdf">Read full paper (PDF, 921 KB)</a>
           <a class="btn btn-secondary" href="https://doi.org/10.2139/ssrn.7825258" target="_blank" rel="noopener noreferrer">View on SSRN (DOI)</a>
           <a class="btn btn-secondary" href="https://github.com/equilens-labs/platos-core" target="_blank" rel="noopener noreferrer">Code, manifests &amp; data (GitHub)</a>
           <a class="btn btn-secondary" href="#cite">Cite this work</a>
@@ -83,7 +83,7 @@
         <div class="research-stats">
           <div class="research-stat">
             <span class="research-stat-value">19</span>
-            <span class="research-stat-label">open-weight models across 8 families</span>
+            <span class="research-stat-label">checkpoints across 8 families (17 live factual swaps)</span>
           </div>
           <div class="research-stat">
             <span class="research-stat-value">7</span>
@@ -114,16 +114,16 @@
         </details>
 
         <div class="article-intro" id="question">
-          <p class="article-opening">Looking geometrically alike is not enough. If two completely different models truly share an internal factual space, you should be able to rotate a hidden state from one model, drop it into the other, and change what the second model says.</p>
+          <p class="article-opening">Looking geometrically alike is not enough. If two completely different models truly share an internal factual space, you should be able to rotate a hidden state from one model, drop it into the other with weights held fixed, and change what the second model outputs.</p>
 
           <p>Most evidence for representational convergence across AI systems comes from passive similarity scores such as RSA, CKA, or mutual k-nearest neighbours (mKNN). Those metrics are informative, yet notoriously sensitive to layer depth and network width. Recent work (<em>Plato's Key</em>, Cheng et al., 2026) turned the question into a direct causal test for dense Transformers: fit a single closed-form orthogonal rotation on paired factual prompts, transplant an activation for <em>France</em> into a prompt about <em>Germany</em>, and check whether the recipient flips its completion from <em>Berlin</em> to <em>Paris</em>.</p>
 
-          <p>That left a much sharper scientific question wide open. Does this rigidly rotatable factual geometry depend on self-attention, autoregressive next-token training, matching parameter scale, or even natural-language pretraining? To find out, we ran a pre-registered, single-GPU empirical study spanning 19 open-weight checkpoints, seven neural architectures, and an anonymous Wikidata knowledge graph stripped of every single word.</p>
+          <p>That left a much sharper scientific question wide open. Does this rigidly rotatable factual geometry depend on self-attention, autoregressive next-token training, matching parameter scale, or even natural-language pretraining? To find out, we ran a predeclared, single-GPU empirical study spanning 19 open-weight checkpoints (17 evaluated in archived live factual swaps and two instruction-tuned variants in factual-map behavioural probes and steering), seven neural architectures, and an anonymous Wikidata knowledge graph stripped of every single word.</p>
         </div>
 
         <figure class="research-figure">
-          <img src="/research/platos-core/assets/fig0_mechanism.png" width="1260" height="730" alt="Three-column schematic showing incompatible neural donors and a zero-text symbolic graph encoded via SVD into a shared 256-D Core hub and decoded into a recipient model below its mid-depth closure cliff.">
-          <figcaption><strong>Figure 1. Closed-form causal factual interchange.</strong> Subject-final activations from attention-free models or an anonymous Wikidata graph rotate via SVD into a recipient below its mid-depth closure window (53–72% depth) with zero gradient training.</figcaption>
+          <img src="/research/platos-core/assets/fig0_mechanism.png" width="1260" height="730" alt="Three-column schematic showing incompatible neural donors rotating via SVD through a shared 256-D Core hub into a recipient below its mid-depth closure cliff, while a zero-text symbolic graph maps directly via per-recipient O(256) rotations bypassing the neural hub.">
+          <figcaption><strong>Figure 1. Closed-form causal factual interchange.</strong> Subject-final activations from neural sequence models rotate via SVD either directly or through a frozen neural 256-D hub into a recipient below its mid-depth closure window (53–72% depth); zero-text Wikidata graph embeddings bypass the neural hub and map directly via per-recipient <em>O</em>(256) rotations. Recipient weights remain fixed throughout.</figcaption>
         </figure>
 
         <section class="article-step" aria-labelledby="architectures">
@@ -131,50 +131,50 @@
 
           <p>We plugged radically different architectures directly into the same closed-form orthogonal bridge: dense Transformers (Llama-3.1, Mistral, Qwen2.5), soft-capped GeGLU with a 256k vocabulary (Gemma-2-9B), a 128-expert Sparse Mixture-of-Experts (Qwen3-30B-A3B), three completely attention-free recurrent lineages (Falcon-Mamba-7B SSM, xLSTM-7B, and RWKV-7-7.2B), and a bidirectional masked diffusion model (LLaDA-8B-Base).</p>
 
-          <p>All three attention-free recurrent families transferred factual memories bidirectionally with <strong>0% generation collapse</strong>. Transformers drove Falcon-Mamba-7B at 43.1%–55.2% held-out flips, xLSTM-7B at 47.4%–52.2%, and RWKV-7-7.2B at 51.7%–56.6% (reaching 76%–118% of same-layer self-swap reference rates, versus 0.5%–5.5% for scale-matched random rotations). Even more striking: unseen Gemma-2-9B and pure-SSM Falcon-Mamba-7B routed bidirectionally through a <em>frozen</em> 256-D hub built purely from Llama, Mistral, and Qwen with zero refit (44.4% and 43.8%).</p>
+          <p>All three attention-free recurrent families transferred factual completions bidirectionally with <strong>0% generation collapse across all 20 attention-free directions</strong> (18.8%–56.6% flips, 44.8%–117.6% of same-layer self-swap reference rates, including two partial passes on xLSTM → Mistral at 18.8% and Llama → RWKV-7 at 73.7% rank-256 retention). Transformers drove Falcon-Mamba-7B at 43.1%–55.2%, xLSTM-7B at 47.4%–52.2%, and RWKV-7-7.2B at 51.7%–56.6% (76%–118% of self-swap reference, versus 0.9%–3.4% Haar random nulls). While direct pairwise maps informed validation-layer selection, attaching newly fitted encoders for unseen Gemma-2-9B and Falcon-Mamba-7B to the <em>frozen</em> three-Transformer 256-D hub without refitting the hub routed Gemma-2 ↔ Falcon-Mamba bidirectionally at 44.4% and 43.8%.</p>
 
-          <p>Bidirectional masked diffusion (LLaDA-8B) revealed the sharpest boundary. On full prompts containing the relation suffix and <code>[MASK]</code> slots, deep LLaDA layers transferred strongly into Qwen (44.1%) and Mistral (27.4%). The moment we stripped away the downstream prompt suffix so LLaDA saw only the subject prefix (matching causal models), transfer collapsed by <strong>−32.8 pp</strong> and <strong>−18.2 pp</strong> straight back to raw layer-0 embeddings. A standalone, context-free subject representation appears to be shaped by causal left-to-right factorisation rather than self-attention.</p>
+          <p>Bidirectional masked diffusion (LLaDA-8B) revealed the sharpest boundary. On full prompts containing the relation suffix and <code>[MASK]</code> slots, deep LLaDA layers transferred strongly into Qwen (44.1%, 152/345) and Mistral (27.4%, 102/373) and at 29.6% (111/375) into Llama (where shared Llama-3 vocabulary lifts input embeddings Emb to 25.3%). Stripping the downstream prompt suffix and <code>[MASK]</code> slots and refitting maps at the same fixed donor layers dropped deep LLaDA transfer by <strong>−32.8 pp</strong> into Qwen (39/345 = 11.3%), <strong>−18.2 pp</strong> into Mistral (34/373 = 9.1%), and <strong>−4.5 pp</strong> into Llama (94/375 = 25.1%, matching Emb). Because a single diffusion checkpoint varies objective, masking, and representation site together, these measurements are consistent with causal left-to-right factorisation and subject-token localisation (rather than self-attention) shaping a standalone subject-token core.</p>
 
           <figure class="research-figure">
-            <img src="/research/platos-core/assets/fig_arch_universality.png" width="1260" height="1240" alt="Dot and range plots across 42 directed pairs spanning seven architectures, followed by dumbbell arrows showing LLaDA-8B dropping 32.8 pp and 18.2 pp when downstream prompt context is removed.">
-            <figcaption><strong>Figure 2. Architecture breadth and the masked-diffusion boundary.</strong> Top: rigid rotations track self-swap reference rates across Transformers, GeGLU, 128-expert MoE, and three attention-free recurrent families. Bottom: stripping downstream context collapses deep LLaDA-8B transfer back to layer 0.</figcaption>
+            <img src="/research/platos-core/assets/fig_arch_universality.png" width="1260" height="1240" alt="Dot and range plots across 42 directed pairs spanning seven architectures, followed by dumbbell arrows showing LLaDA-8B dropping 32.8 pp into Qwen, 18.2 pp into Mistral, and 4.5 pp into Llama when downstream prompt context is removed.">
+            <figcaption><strong>Figure 2. Architecture breadth and the masked-diffusion boundary.</strong> Top: across 42 displayed pairs, 40 recorded 0% collapse in the main rigid test (Mistral → MoE 2/500 = 0.40%, Qwen-7B → MoE 3/451 = 0.67%; all 20 attention-free directions had 0% collapse), with closed-form rotations tracking self-swap reference rates across seven architectures. Bottom: stripping downstream context and refitting at fixed layers reduces deep LLaDA-8B transfer by 32.8 pp (Qwen), 18.2 pp (Mistral), and 4.5 pp (Llama; red triangles mark input embeddings Emb).</figcaption>
           </figure>
         </section>
 
         <section class="article-step" aria-labelledby="scale-moe">
           <h2 id="scale-moe"><span class="article-step-number">02</span> <span>66× scale jumps, 128 experts, and near-zero hub coordination cost</span></h2>
 
-          <p>Using exact block-wise streaming on a single 24 GiB GPU, we scaled our causal sweep from 0.49B to 32.5B parameters alongside 128-expert sparse routing (Qwen3-30B-A3B, activating 8 experts per token). Rigid transfer holds cleanly across the entire ladder: Llama-8B steers Qwen-32B at 46.2% (91.1% of self-swap), and tiny Qwen-0.5B steers 66× larger Qwen-32B at 32.5% (67.2% of self-swap, versus 1.6% random null).</p>
+          <p>Using exact block-wise streaming on a single 24 GiB GPU, we scaled our causal sweep from 0.49B to 32.5B parameters alongside 128-expert sparse routing (Qwen3-30B-A3B, activating 8 experts per token). Rigid transfer holds cleanly across the entire ladder (main rigid-transfer collapse ≤ 0.67% across all 31 scale pairs; 40-prompt 8-token coherence check ≤ 2.5%): Llama-8B steers Qwen-32B at 46.2% (91.1% of self-swap), and tiny Qwen-0.5B steers 66× larger Qwen-32B at 32.5% (67.2% of self-swap, 0/265 collapse, versus 1.6% random null).</p>
 
           <p>Sparse conditional routing does not fracture the core either: dense 7B–8B Transformers steer 128-expert Qwen3-30B-A3B at 41.9%–46.0% (83%–90% of self-swap) with zero benefit from relaxing rigidity to Ridge-Affine. The lone affine lift on jointly recalled fits (+5.8 pp on 30B-MoE → Llama-8B) turned out to reflect late donor depth rather than sparse routing: on full-pool fits, dense late-layer Qwen-14B → Llama-8B showed an even larger +7.6 pp affine lift.</p>
 
-          <p>Holding dimensionality (<em>k</em> = 256) and layer sites fixed, routing activations through frozen 7B/8B three-Transformer consensus hubs imposes virtually zero average penalty over direct pairwise 256-D maps: <strong>35.45% vs. 35.72%</strong> on the original Transformer triad, and <strong>33.13% vs. 33.09%</strong> across the 15 matched-layer scale pairs (using a separate refitted 7B/8B hub).</p>
+          <p>Holding dimensionality (<em>k</em> = 256) and layer sites fixed, two separately fitted 7B/8B three-Transformer consensus hubs impose virtually zero average penalty over direct pairwise 256-D maps: <strong>35.45% vs. 35.72%</strong> from rounded Table 3 (35.44% vs. 35.70% unrounded) on the original Transformer triad hub, and <strong>33.13% vs. 33.09%</strong> across the 15 matched-layer scale pairs on a separately fitted 7B/8B scale hub.</p>
 
           <figure class="research-figure">
-            <img src="/research/platos-core/assets/fig4_scale_ladder.png" width="1260" height="1120" alt="Cleveland dot plots across dense models from 0.5B to 32B and 128-expert Qwen3-30B-A3B showing rigid transfer tracking self-swap ceilings far above random nulls.">
-            <figcaption><strong>Figure 3. Dense 66-fold scale ladder and 128-expert Sparse MoE.</strong> Rigid rotations track self-swap ceilings across a 0.49B to 32.5B span and sparse MoE routing, with only late outgoing MoE→Llama showing a significant Ridge-Affine lift (+5.8 pp).</figcaption>
+            <img src="/research/platos-core/assets/fig4_scale_ladder.png" width="1260" height="1120" alt="Cleveland dot plots across dense models from 0.5B to 32B and 128-expert Qwen3-30B-A3B showing untruncated rigid transfer tracking self-swap reference rates far above random nulls.">
+            <figcaption><strong>Figure 3. Dense 66-fold scale ladder and 128-expert Sparse MoE.</strong> Untruncated rigid rotations track self-swap reference rates across a 0.49B to 32.5B span and sparse MoE routing, with only late outgoing MoE → Llama showing a significant Ridge-Affine lift (+5.8 pp, Holm p &lt; 0.05).</figcaption>
           </figure>
         </section>
 
         <section class="article-step" aria-labelledby="symbolic-kg">
-          <h2 id="symbolic-kg"><span class="article-step-number">03</span> <span>Zero-text, zero-gradient symbolic graphs rewrite live neural beliefs</span></h2>
+          <h2 id="symbolic-kg"><span class="article-step-number">03</span> <span>Zero-text symbolic graphs (including zero-gradient SVD) alter live neural completions</span></h2>
 
-          <p>A fair sceptic could argue that every model above still trained by gradient descent on overlapping internet text. So we removed language models, natural-language text, and even gradient descent from the donor side altogether.</p>
+          <p>A fair sceptic could argue that every model above still trained by gradient descent on overlapping internet text. So we removed language models, natural-language text, and (in our spectral arm) gradient descent from the donor side altogether.</p>
 
-          <p>We took a 55,432-entity subgraph of Wikidata5M, physically deleted every English string, alias, and description until only bare integer triples <code>(h, r, t)</code> remained, and computed entity embeddings in two ways: RotatE graph embeddings and a completely parameter-free, <strong>zero-gradient spectral embedding</strong> (SPPMI followed by randomised SVD). We then fitted one rigid <em>O</em>(256) rotation per recipient on 13,425 entity-disjoint anchors and tested blind on 500 counterfactual swaps.</p>
+          <p>We took a transductive 55,432-entity subgraph of Wikidata5M (test entities appear as nodes in the graph but are excluded from alignment fitting), physically deleted every English string, alias, and description until only bare integer triples <code>(h, r, t)</code> remained, and computed entity embeddings in two ways: trained RotatE graph embeddings and a completely parameter-free, <strong>zero-gradient spectral embedding</strong> (SPPMI followed by randomised SVD). We fitted one rigid <em>O</em>(256) rotation per recipient strictly on 13,425 entity-disjoint anchors, locked patching scale <em>α</em> on RotatE validation swaps (reused without re-tuning for SVD), and tested blind on 500 counterfactual swaps. The causal stratified permutation null permuted RotatE embeddings as a shared comparator for both donors (no separate SVD-specific shuffled causal rate was measured).</p>
 
-          <p>Both RotatE (71%–77% of the neural-to-neural reference, 15.4%–26.0% flips) and zero-gradient SVD (53%–68% of reference, 14.8%–21.2%) causally rewrote held-out completions across all three Transformers (0.0%–0.4% collapse) and, in a post-hoc extension, across pure-SSM Falcon-Mamba-7B (<strong>24.2% RotatE, 22.6% zero-gradient SVD</strong> vs. 3.8% degree- and relation-stratified null). When we deleted all 114,457 triples matching the 33 CounterFact target relations (Regime B, evaluated causally for RotatE), flips dropped roughly threefold (5.0%–10.0%), remaining significantly above the stratified null on Qwen and post-hoc Falcon-Mamba while falling to noise on Llama.</p>
+          <p>Both RotatE (71%–77% of the neural-to-neural reference, 15.4%–26.0% flips) and zero-gradient SVD (53%–68% of reference, 14.8%–21.2%) causally altered held-out completions across all three Transformers (0.0%–0.4% collapse; Llama and Mistral achieved 4.19× over the stratified null vs. the predeclared 5× clause, while Qwen reached 9.63×) and, in a post-hoc extension, across pure-SSM Falcon-Mamba-7B (<strong>24.2% RotatE, 22.6% zero-gradient SVD</strong> vs. 3.8% shared permuted-RotatE stratified null). When we deleted all 114,457 triples matching the 33 CounterFact target relations (Regime B; evaluated causally for RotatE only, while SVD Regime B is retrieval-only), flips dropped roughly threefold (5.0%–10.0%), remaining significantly above the stratified null on Qwen and post-hoc Falcon-Mamba while falling to noise on Llama.</p>
 
           <aside class="research-transcript" aria-label="Verbatim Falcon-Mamba symbolic rewrite example">
-            <p class="research-transcript-label">Verbatim zero-gradient SVD → pure-SSM Falcon-Mamba-7B rewrite</p>
+            <p class="research-transcript-label">Verbatim zero-gradient SVD → pure-SSM Falcon-Mamba-7B completion</p>
             <p><strong>Prompt:</strong> <code>"Stan Musial is a professional"</code></p>
-            <p><strong>Native Falcon-Mamba:</strong> <code>"baseball player who has played for"</code></p>
-            <p><strong>Patched with rotated zero-text SVD vector:</strong> <code>"basketball player who has played for"</code></p>
+            <p><strong>Native Falcon-Mamba:</strong> <code>" baseball player who has played for"</code></p>
+            <p><strong>Patched with rotated zero-text SVD vector:</strong> <code>" basketball player who has played for"</code></p>
           </aside>
 
           <figure class="research-figure">
-            <img src="/research/platos-core/assets/fig9_symbolic_kg.png" width="1260" height="1300" alt="Dot plots comparing RotatE and zero-gradient SVD rigid O(256) causal belief flips across four recipients and geometric retrieval R@5 across five architectures, plus the verbatim Stan Musial completion.">
-            <figcaption><strong>Figure 4. Anonymous zero-text Wikidata aligns into Transformers and an attention-free SSM.</strong> Even zero-gradient matrix factorisation (SPPMI-SVD) rewrites live factual completions far above stratified nulls and preserves within-relation retrieval after deleting target relations (Regime B).</figcaption>
+            <img src="/research/platos-core/assets/fig9_symbolic_kg.png" width="1260" height="1300" alt="Dot plots comparing RotatE and zero-gradient SVD rigid O(256) causal flips across four recipients and geometric retrieval R@5 across five models, plus the verbatim Stan Musial completion.">
+            <figcaption><strong>Figure 4. Anonymous zero-text Wikidata aligns into Transformers and an attention-free SSM.</strong> Per-recipient <em>O</em>(256) rotations of zero-gradient SPPMI-SVD and RotatE alter live factual completions far above the shared permuted-RotatE stratified null (live Regime B tested RotatE only) and preserve within-relation retrieval across five models after deleting target relations (SVD Regime B is retrieval-only; red markers show the five-model mean stratified control).</figcaption>
           </figure>
         </section>
 
@@ -185,19 +185,19 @@
 
           <p>We paired CounterFact-disjoint entities that share the exact same donor prompt relation and donor answer: for instance, both <em>Jaws</em> and <em>Jurassic Park</em> share "directed by Steven Spielberg", and both <em>Copper</em> and <em>Gold</em> share "is a transition metal". We grafted each donor activation into the <em>identical</em> host prompt asking an unrelated question (release year or chemical symbol). Any representation carrying only the shared donor answer scores <strong>0% by construction</strong>.</p>
 
-          <p>Using a raw CounterFact-fitted rotation with zero task training, Falcon-Mamba → Llama achieved <strong>15/60 (25.0%) true double-switches</strong> (31.7% with unlabelled mean re-centring), versus <strong>0/60 (0.0%)</strong> across every negative control (layer-0 embeddings, crossed same-answer siblings, and five Haar-random rotations; Holm <em>p</em> = 1.22 × 10<sup>−4</sup>). Reverse Llama → Mamba transfer was weaker (4/59, not significant), and compressing to <em>k</em> = 256 lowered both single-arm and double-switch rates (25.0% → 11.7%).</p>
+          <p>Using a raw CounterFact-fitted untruncated rotation (rank ≤ 2,399 from 2,400 anchors; zero task training), Falcon-Mamba → Llama achieved <strong>15/60 (25.0%) true double-switches</strong> (31.7% with unlabelled mean re-centring), versus <strong>0/60 (0.0%)</strong> double-switches across every negative control: input embeddings (Emb, not independently calibrated for retrieval fidelity), crossed same-answer siblings, and five Haar-random rotations (individual control arms could still hit on a single arm, at 8.3% on Emb and 5.0% on crossed siblings; donor-clustered per-arm <em>p</em> ≤ 10<sup>−4</sup>, unclustered pair-level Holm <em>p</em> = 1.22 × 10<sup>−4</sup>). Reverse Llama → Mamba double-switching was weaker (4/59, not significant), and compressing to <em>k</em> = 256 lowered both single-arm (55/120 → 29/120) and double-switch rates (25.0% → 11.7%, reported descriptively).</p>
 
           <aside class="research-transcript" aria-label="Verbatim matched-pair double-switch transcripts">
             <p class="research-transcript-label">Verified zero-shot Mamba-7B (L20) → Llama-3.1-8B (L7) double-switches</p>
             <p><strong>Host:</strong> <code>"The film Psycho was released in the year"</code> (native: 1960)<br>
-            Donor <em>Jaws</em> → <code>" 1975. The film has"</code> · Donor <em>Jurassic Park</em> → <code>" 1993. The film"</code></p>
+            Donor <em>Jaws</em> → <code>" 1975.The film has"</code> · Donor <em>Jurassic Park</em> → <code>" 1993. The film"</code></p>
             <p><strong>Host:</strong> <code>"The chemical symbol for Fluorine is"</code> (native: F)<br>
             Donor <em>Copper</em> → <code>" Cu. The chemical symbol for"</code> · Donor <em>Gold</em> → <code>" Au. The chemical symbol for"</code></p>
           </aside>
 
           <figure class="research-figure">
             <img src="/research/platos-core/assets/fig8_slice_d_entity.png" width="1260" height="1150" alt="Directional double-switch results between Falcon-Mamba-7B and Llama-3.1-8B showing 15/60 true double-switches vs 0/60 across all three negative controls, plus breakdown by elements, films, and literary works.">
-            <figcaption><strong>Figure 5. Matched-pair double-switching across SSM → Transformer.</strong> Strictly zero-shot untruncated rotations distinguish entities sharing an identical donor answer at 15/60 (25.0%) versus 0/60 across all negative controls.</figcaption>
+            <figcaption><strong>Figure 5. Matched-pair double-switching across SSM → Transformer.</strong> Strictly zero-shot untruncated rotations distinguish entities sharing an identical donor answer at 15/60 (25.0%) versus 0/60 double-switches across all negative controls (Emb, crossed siblings, and Haar-5).</figcaption>
           </figure>
         </section>
 
@@ -206,26 +206,26 @@
 
           <p>Mapping transfer across layer grids exposed a sharp methodological warning: passive geometric similarity (mKNN) is an unreliable causal layer selector. From block L1 onward, cosine mKNN consistently peaks in mid-to-late layers where live causal transfer has already collapsed (for example, peaking at L17→L17 on Mistral→Llama where live causal flips collapse to <strong>1.8%</strong>, compared with <strong>44.8%</strong> at L9→L7).</p>
 
-          <p>Across dense Transformers, GeGLU, and 64-layer pure SSMs alike, recipient susceptibility shuts along a shared mid-depth cliff between <strong>53% and 72% of model depth</strong>. Meanwhile, sweeping effective causal rank <em>k</em><sub>85</sub> all the way to <em>k</em> = 2,048 across 0.49B–32.5B refutes both capacity-driven inflation (doubling parameters from 14B to 32B at fixed width <em>d</em> = 5,120 gives ratios of 0.78–1.14 across all four ladders, 0.78–0.97 into Llama-8B) and proportional width scaling (<em>k</em><sub>85</sub>/<em>d</em> falls from ~15% to 4.5%).</p>
+          <p>Across all three sampled 7B–9B causal architectures (dense Llama-3.1, GeGLU Gemma-2, and 64-layer pure-SSM Falcon-Mamba), recipient subject-token susceptibility shuts along a shared mid-depth cliff between <strong>53% and 72% of model depth</strong>. Meanwhile, sweeping effective causal rank <em>k</em><sub>85</sub> all the way to <em>k</em> = 2,048 across 0.49B–32.5B refutes both capacity-driven inflation (doubling parameters from 14B to 32B at fixed width <em>d</em> = 5,120 gives ratios of 0.78–1.14 across all four ladders, with the Llama-3.1-8B subset plotted in Figure 7 at 0.78 and 0.97) and proportional width scaling (<em>k</em><sub>85</sub>/<em>d</em> falls from ~15% to 4.5%).</p>
 
           <figure class="research-figure">
-            <img src="/research/platos-core/assets/fig_depth_and_mknn.png" width="1260" height="1290" alt="Three-row figure comparing observational mKNN heatmaps, live causal flip heatmaps highlighting 48% vs 2% collapse, and mid-depth closure curves across Llama-3.1, Gemma-2, and Falcon-Mamba.">
-            <figcaption><strong>Figure 6. Observational mKNN misfires late, and causal susceptibility closes at mid-depth.</strong> Top and middle: peak mKNN lands where live flips collapse (2% vs. 48% on Mistral→Llama). Bottom: all three architectures close along a shared 53–72% depth cliff.</figcaption>
+            <img src="/research/platos-core/assets/fig_depth_and_mknn.png" width="1260" height="1290" alt="Three-row figure comparing observational mKNN heatmaps, live causal flip heatmaps highlighting 48% vs 2% collapse, and subject-token mid-depth closure curves across Llama-3.1, Gemma-2, and Falcon-Mamba.">
+            <figcaption><strong>Figure 6. Observational mKNN misfires late, and subject-token causal susceptibility closes at mid-depth.</strong> Top and middle: peak mKNN lands where live flips collapse (2% vs. 48% on Mistral→Llama). Bottom: all three sampled architectures close along a shared 53–72% depth cliff.</figcaption>
           </figure>
 
           <figure class="research-figure">
-            <img src="/research/platos-core/assets/fig_rank_scaling.png" width="1260" height="811" alt="Effective causal rank k85 versus hidden width from 0.5B to 32B and 30B-MoE, showing no capacity inflation between 14B and 32B and refuting proportional width scaling.">
-            <figcaption><strong>Figure 7. Effective causal compression budget across scale.</strong> Doubling parameters at fixed width (14B → 32B) does not inflate <em>k</em><sub>85</sub>, and proportional width scaling is refuted.</figcaption>
+            <img src="/research/platos-core/assets/fig_rank_scaling.png" width="1260" height="811" alt="Effective causal rank k85 into Llama-3.1-8B versus donor hidden width from 0.5B to 32B and 30B-MoE, showing no capacity inflation between 14B and 32B (Llama ratios 0.78 and 0.97) and refuting proportional width scaling.">
+            <figcaption><strong>Figure 7. Effective causal compression budget into Llama-3.1-8B across donor scale.</strong> Doubling parameters at fixed width (14B → 32B) does not inflate <em>k</em><sub>85</sub> (Llama ratios 0.78 and 0.97; all four ladders span 0.78–1.14), and proportional width scaling is refuted.</figcaption>
           </figure>
         </section>
 
         <section class="article-output" aria-labelledby="boundaries">
           <h2 id="boundaries">Where the shared core ends</h2>
-          <p>Representational convergence is real, yet sharply bounded. Our pre-registered controls map a clean split between a <strong>public factual interface</strong> and <strong>private model computation</strong>:</p>
+          <p>Representational convergence is real, yet sharply bounded. Our predeclared controls map a clean split between a <strong>public factual interface</strong> and <strong>private model computation</strong>:</p>
           <ul role="list">
             <li><strong>Attention-sink fragility on BOS-less models:</strong> just 7 massive-activation outliers in Qwen2.5-7B (norm up to 15,808) collapsed unfiltered Procrustes to 2.4%–7.4% until filtered strictly on training splits.</li>
             <li><strong>Uncalibrated random baselines on direct-prompt misses:</strong> scale-matched random rotations recover 8.2%–23.7% on unscreened recipient misses; only Llama→Qwen passed decisively above matched random controls (22.9% vs. 8.2%).</li>
-            <li><strong>Unseen-digit procedural tasks hit a boundary:</strong> five-fold unseen-digit Python state transfer passed 0/4 pre-registered pairs (0%–22.1%) even though all-seen digits hit 90%–100%.</li>
+            <li><strong>Unseen-digit procedural tasks hit a boundary:</strong> five-fold unseen-digit Python state transfer passed 0/4 predeclared pairs (0%–22.1%) even though all-seen digits hit 90%–100%.</li>
             <li><strong>Early-mid latent ensembling trails blind output ensembling:</strong> across 3,185 test prompts, blending early-mid Core<sub>256</sub> states (24.65%–24.84%) trailed fair cross-tokeniser sequence-probability ensembling (27.13%), consistent with early-mid Core<sub>256</sub> acting as an entity-indexing key rather than a post-retrieval answer bus.</li>
           </ul>
         </section>
@@ -248,9 +248,9 @@
         </section>
 
         <div class="article-offer">
-          <p class="note">All alignment code, 85 CPU unit tests, pinned commit hashes for all 19 checkpoints, zero-text entity-disjoint split manifests, and archived evaluation summaries are publicly available under MIT (code) and CC-BY-4.0 (paper and figures). Zero model weights or third-party benchmark texts are redistributed.</p>
+          <p class="note">All alignment code, 85 automated test functions (80 CPU-runnable; 5 gated on torch/Qwen3Moe), pinned commit hashes for all 19 checkpoints, zero-text entity-disjoint split manifests, and archived evaluation summaries are publicly available under MIT (code) and CC-BY-4.0 (paper and figures). Zero model weights or third-party benchmark texts are redistributed.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="/research/platos-core/platos-core-preprint.pdf">Download full paper (PDF, 910 KB)</a>
+            <a class="btn btn-primary" href="/research/platos-core/platos-core-preprint.pdf">Download full paper (PDF, 921 KB)</a>
             <a class="btn btn-secondary" href="https://doi.org/10.2139/ssrn.7825258" target="_blank" rel="noopener noreferrer">View on SSRN (DOI)</a>
             <a class="btn btn-secondary" href="https://github.com/equilens-labs/platos-core" target="_blank" rel="noopener noreferrer">View GitHub repository</a>
             <a class="btn btn-secondary" href="/research/">All Equilens Research</a>
